@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { inflateSync, deflateSync } from "node:zlib";
 import { hasAssetStore, resolveAssetsDir } from "./locator.js";
@@ -373,7 +373,7 @@ export function syncAssets(options: SyncAssetsOptions): SyncAssetsResult {
       throw new Error(`Missing source asset in store: ${entry.src} (resolved: ${srcPath})`);
     }
 
-    mkdirSync(dirname(destPath), { recursive: true });
+    mkdirSync(dirname(destPath), { recursive: true, mode: 0o755 });
 
     let outBuf: Buffer;
     const isTgaToPng =
@@ -390,6 +390,7 @@ export function syncAssets(options: SyncAssetsOptions): SyncAssetsResult {
       copyFileSync(srcPath, destPath);
       outBuf = readFileSync(destPath);
     }
+    chmodSync(destPath, 0o644);
 
     files.push({
       dest: entry.dest,

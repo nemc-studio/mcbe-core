@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+# 1. Hard leak guard: block APKs and copyrighted game asset binaries from staging
+leaked=$(git diff --cached --name-only --diff-filter=ACM | grep -iE '\.(apk|apks|xapk|mcpack|mcworld|mcaddon|fsb|png|tga|ogg|mp3|ttf|dat)$' || true)
+if [ -n "$leaked" ]; then
+  echo "[mcbe-core pre-commit] BLOCKED: forbidden binary/game asset staged:" >&2
+  echo "$leaked" >&2
+  exit 1
+fi
+
+# 2. Ensure compiled JS/.d.ts dist exports match TypeScript sources
+if git diff --cached --name-only | grep -qE '^packages/(assets|visual)/src/.*\.ts$'; then
+  pnpm build
+  if ! git diff --quiet -- packages/assets/dist packages/visual/dist; then
+    echo "[mcbe-core pre-commit] BLOCKED: packages/*/dist is out of sync with src/. Run 'pnpm build' and stage dist/." >&2
+    exit 1
+  fi
+fi
+
+# 3. Run full fast test suite (TS + Python + leak guard)
+pnpm test

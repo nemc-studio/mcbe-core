@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateSync, inflateSync } from "node:zlib";
@@ -105,6 +105,8 @@ describe("@mcbe-core/assets", () => {
     expect(res.synced).toBe(2);
     expect(readFileSync(join(out, "dirt.png"), "utf8")).toBe("RAW-DIRT");
     expect(existsSync(join(out, "grass_top.png"))).toBe(true);
+    expect(statSync(join(out, "dirt.png")).mode & 0o444).toBe(0o444);
+    expect(statSync(join(out, "grass_top.png")).mode & 0o444).toBe(0o444);
 
     const tintedPng = readFileSync(join(out, "grass_top.png"));
     // Extract first pixel from RGBA IDAT

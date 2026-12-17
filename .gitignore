@@ -1,6 +1,6 @@
 # Dependencies & build outputs
 node_modules/
-dist/
+/dist/
 build/
 coverage/
 *.tsbuildinfo

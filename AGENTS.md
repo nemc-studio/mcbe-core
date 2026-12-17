@@ -9,6 +9,7 @@
 - **NEVER commit APKs, `.mcpack`, `.mcworld`, or copyrighted Mojang/NetEase game assets** (textures, skins, audio, fonts, models) into this repository.
 - Unpacked vanilla assets live **outside Git** in `/wuxie/data/mc-assets/<version>/` (default slot: `netease-1.21.50`), generated deterministically by `python3 tools/extract.py`.
 - `@mcbe-core/visual` MUST stay pure TypeScript with **zero** Three.js, WebGPU, WebGL, or DOM dependencies. Rendering backends belong in thin consumer adapters.
+- Always run `pnpm build` and commit updated `packages/*/dist/*.{js,d.ts}` when changing exported TypeScript sources, because Node 22 `--experimental-strip-types` rejects raw `.ts` files under `node_modules/`.
 
 ## Commands
 

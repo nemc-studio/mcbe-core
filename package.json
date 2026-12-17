@@ -1,0 +1,29 @@
+{
+  "name": "mcbe-core",
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "exports": {
+    "./assets": "./packages/assets/src/index.ts",
+    "./visual": "./packages/visual/src/index.ts"
+  },
+  "bin": {
+    "mcbe-sync-assets": "./packages/assets/src/cli.ts"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run && python3 -m unittest discover -s tools -p 'test_*.py' -v",
+    "test:ts": "vitest run",
+    "test:py": "python3 -m unittest discover -s tools -p 'test_*.py' -v",
+    "extract": "python3 tools/extract.py",
+    "doctor": "python3 tools/doctor.py",
+    "sync-assets": "tsx packages/assets/src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
+  }
+}

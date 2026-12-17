@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local scratch & ticket drafts
+.scratch/
+.tmp/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# HARD GUARD: Never commit Minecraft APKs, resource packs, or copyrighted Mojang assets
+*.apk
+*.apks
+*.xapk
+*.appx
+*.msix*
+*.mcpack
+*.mcworld
+*.mcaddon
+*.mctemplate
+*.fsb
+/assets/
+/raw/
+/derived/
+
+# Local overrides
+.env
+.env.*
+AGENTS.local.md

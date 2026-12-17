@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`mcbe-core` is the shared pure-code toolkit and renderer-agnostic Bedrock 1.21.50 visual core for Minecraft Bedrock projects.
+`mcbe-core` is the shared pure-code toolkit and renderer-agnostic Bedrock 1.21.50 visual core for NEMC Studio (`nemc-studio/mcbe-core`) and Minecraft Bedrock projects.
 
 ## Hard Rules
 

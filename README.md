@@ -1,6 +1,6 @@
 # mcbe-core
 
-Shared pure-code toolkit and renderer-agnostic Minecraft Bedrock 1.21.50 visual core.
+Shared pure-code toolkit and renderer-agnostic Minecraft Bedrock 1.21.50 visual core for [NEMC Studio](https://github.com/nemc-studio) ([`nemc-studio/mcbe-core`](https://github.com/nemc-studio/mcbe-core)).
 
 **Zero copyrighted game assets or APKs are stored in this repository.** Bring your own Bedrock APK and unpack it locally to an out-of-repo asset store.
 
